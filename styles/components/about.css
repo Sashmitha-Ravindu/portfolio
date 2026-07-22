@@ -56,6 +56,11 @@
 
 .about__img {
     border-radius: 1.25rem;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 25%;
+    box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.6);
 }
 
 
@@ -114,7 +119,17 @@
     .about {
         flex-direction: row;
         justify-content: space-around;
-        /*align-items: center;*/
+        align-items: center;
+        gap: 3rem;
+    }
+
+    .about__content {
+        flex: 1;
+        max-width: 40rem;
+    }
+
+    .about__img-wrapper {
+        flex: 0 0 auto;
     }
 
     .about__title {
