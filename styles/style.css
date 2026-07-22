@@ -81,6 +81,46 @@ strong {
     color: var(--clr-indigo);
 }
 
+/* Keyboard focus visibility */
+:focus-visible {
+    outline: 3px solid var(--clr-indigo);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Skip to content link — visible only when focused */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 1000;
+    padding: 0.5em 1em;
+    background-color: var(--clr-indigo);
+    color: #f1f5f9;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
 /*Scrollbar*/
 body::-webkit-scrollbar {
     width: 8px;

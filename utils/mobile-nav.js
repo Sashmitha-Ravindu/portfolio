@@ -5,23 +5,23 @@ const mobileNav = () => {
 
     let isMobileNavOpen = false;
 
-    headerBtn.addEventListener('click', () => {
-        isMobileNavOpen = !isMobileNavOpen;
-        if (isMobileNavOpen) {
-            mobileNav.style.display = 'flex';
-            document.body.style.overflowY = 'hidden';
-        } else {
-            mobileNav.style.display = 'none';
-            document.body.style.overflowY = 'auto';
-        }
-    });
+    const setNav = (open) => {
+        isMobileNavOpen = open;
+        mobileNav.style.display = open ? 'flex' : 'none';
+        document.body.style.overflowY = open ? 'hidden' : 'auto';
+        headerBtn.setAttribute('aria-expanded', String(open));
+        headerBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    };
+
+    headerBtn.addEventListener('click', () => setNav(!isMobileNavOpen));
 
     mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            isMobileNavOpen = false;
-            mobileNav.style.display = 'none';
-            document.body.style.overflowY = 'auto';
-        });
+        link.addEventListener('click', () => setNav(false));
+    });
+
+    // Close on Escape for keyboard users
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isMobileNavOpen) setNav(false);
     });
 
 };
