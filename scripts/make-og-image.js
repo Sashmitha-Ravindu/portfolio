@@ -21,8 +21,8 @@ const svg = `
   <rect x="0" y="0" width="14" height="630" fill="#e11d48"/>
   <text x="90" y="250" font-family="Georgia, serif" font-size="34" fill="#94a3b8">Hi, I'm</text>
   <text x="88" y="330" font-family="Georgia, serif" font-size="86" font-weight="700" fill="#f1f5f9">Sashmitha Ravindu</text>
-  <text x="90" y="410" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#4f46e5">Full-Stack Web Developer</text>
-  <text x="90" y="480" font-family="Georgia, serif" font-size="28" fill="#94a3b8">Frontend / Fullstack &#183; UI/UX &#183; 3D &amp; Game Dev</text>
+  <text x="90" y="410" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#4f46e5">Software Engineer</text>
+  <text x="90" y="480" font-family="Georgia, serif" font-size="28" fill="#94a3b8">Backend &#183; Cloud &#183; Fintech &#183; DevOps &#183; XR &amp; Robotics</text>
 </svg>`;
 
 await sharp(Buffer.from(svg)).png().toFile(out);
