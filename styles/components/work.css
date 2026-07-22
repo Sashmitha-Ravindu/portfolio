@@ -25,22 +25,30 @@
 
 .work__img-wrapper{
     position: relative;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .work__img-wrapper::after{
     content: '';
-    background-color: rgba(79, 70, 229,0.4);
+    background-color: rgba(79, 70, 229, 0.15);
     width: 100%;
     height: 100%;
     position: absolute;
     top: 0;
     left: 0;
     z-index: 1;
-    transition: background-color 0.3s;
+    transition: background-color 0.35s ease;
+}
+
+.work__img-wrapper:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 24px 45px -20px rgba(79, 70, 229, 0.6);
 }
 
 .work__img-wrapper:hover::after{
-    background-color: rgba(79, 70, 229,0.2);
+    background-color: rgba(79, 70, 229, 0);
 }
 
 .work__project-description1{

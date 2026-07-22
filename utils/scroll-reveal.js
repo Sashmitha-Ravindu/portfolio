@@ -16,6 +16,17 @@ const scrollReveal = () => {
     document.body.classList.add('reveal-enabled');
     els.forEach(el => el.classList.add('reveal'));
 
+    // Stagger siblings that share a parent so groups cascade in.
+    const groups = new Map();
+    els.forEach(el => {
+        const arr = groups.get(el.parentElement) || [];
+        arr.push(el);
+        groups.set(el.parentElement, arr);
+    });
+    groups.forEach(arr => arr.forEach((el, i) => {
+        el.style.setProperty('--reveal-delay', `${Math.min(i, 5) * 90}ms`);
+    }));
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion || !('IntersectionObserver' in window)) {
         els.forEach(el => el.classList.add('is-visible'));

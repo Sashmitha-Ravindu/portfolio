@@ -64,6 +64,12 @@ svg {
     user-select: none;
 }
 
+/* Let width/height attributes set the aspect ratio (no CLS) without
+   forcing the pixel height, so CSS aspect-ratio / sizing can take over. */
+img {
+    height: auto;
+}
+
 /* Let <picture> pass through so wrapping does not change layout */
 picture {
     display: contents;
@@ -76,6 +82,15 @@ button {
     background: none;
     cursor: pointer;
     color: inherit;
+}
+
+/* Playful spin on the theme toggle icon */
+.theme-toggle svg {
+    transition: transform 0.5s ease;
+}
+
+.theme-toggle:hover svg {
+    transform: rotate(60deg);
 }
 
 a {
@@ -131,6 +146,7 @@ strong {
     opacity: 0;
     transform: translateY(24px);
     transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: var(--reveal-delay, 0ms);
     will-change: opacity, transform;
 }
 
