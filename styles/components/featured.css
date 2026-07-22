@@ -30,6 +30,25 @@
     margin: 1rem 0;
 }
 
+.featured__highlights{
+    max-width: 60ch;
+    margin: 1rem 0;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.featured__highlight{
+    color: var(--clr-slate600);
+    font-size: var(--size-sm);
+    padding-left: 0.25rem;
+}
+
+.featured__highlight::marker{
+    color: var(--clr-rose);
+}
+
 .featured__label{
     font-size: var(--size-base);
     text-transform: capitalize;
