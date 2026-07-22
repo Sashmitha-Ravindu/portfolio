@@ -55,13 +55,17 @@ body {
 }
 
 img,
-picture,
 video,
 canvas,
 svg {
     display: block;
     max-width: 100%;
     user-select: none;
+}
+
+/* Let <picture> pass through so wrapping does not change layout */
+picture {
+    display: contents;
 }
 
 button {
