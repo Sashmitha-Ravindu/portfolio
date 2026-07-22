@@ -126,6 +126,26 @@ strong {
     }
 }
 
+/* Scroll reveal — hidden only once JS opts in via .reveal-enabled */
+.reveal-enabled .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    will-change: opacity, transform;
+}
+
+.reveal-enabled .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-enabled .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 /*Scrollbar*/
 body::-webkit-scrollbar {
     width: 8px;
