@@ -1,28 +1,29 @@
 const darkMode = () => {
     const themeToggleBtns = document.querySelectorAll('.theme-toggle');
-    let isLightMode = false;
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)');
 
-    //State
-    const theme = localStorage.getItem('theme');
+    // Resolve initial theme: stored choice wins, otherwise follow the OS.
+    const stored = localStorage.getItem('theme'); // 'light-mode' | 'dark' | null
 
-    //On mount
-    theme && document.body.classList.add(theme);
+    const apply = (isLight) => {
+        document.body.classList.toggle('light-mode', isLight);
+        themeToggleBtns.forEach(btn => btn.setAttribute('aria-pressed', String(isLight)));
+    };
 
-    //Handlers
-    const handleThemeToggle = () => {
-        document.body.classList.toggle('light-mode');
-        if (document.body.classList.contains('light-mode')) {
-            localStorage.setItem('theme', 'light-mode');
-        } else {
-            localStorage.removeItem('theme');
-            document.body.removeAttribute('class');
-        }
-    }
+    apply(stored ? stored === 'light-mode' : prefersLight.matches);
 
-    //Events
-    themeToggleBtns.forEach(btn => {
-        btn.addEventListener('click', handleThemeToggle);
+    // If the user hasn't chosen explicitly, keep following the OS setting.
+    prefersLight.addEventListener('change', (e) => {
+        if (!localStorage.getItem('theme')) apply(e.matches);
     });
+
+    const handleThemeToggle = () => {
+        const isLight = !document.body.classList.contains('light-mode');
+        apply(isLight);
+        localStorage.setItem('theme', isLight ? 'light-mode' : 'dark');
+    };
+
+    themeToggleBtns.forEach(btn => btn.addEventListener('click', handleThemeToggle));
 };
 
 export default darkMode;
