@@ -13,7 +13,9 @@ import '../styles/utils.css';
 import mobileNav from '../utils/mobile-nav.js';
 import darkMode from "../utils/dark-mode.js";
 import scrollReveal from "../utils/scroll-reveal.js";
+import contactForm from "../utils/contact-form.js";
 
 mobileNav();
 darkMode();
 scrollReveal();
+contactForm();

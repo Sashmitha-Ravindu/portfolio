@@ -283,7 +283,26 @@
             Whether you are willing to work with me in a project, have any business inquiries or just want to say hi, my
             inbox is always open so feel free to reach out and I will get back to you as soon as possible.
         </p>
-        <a href="mailto:sashmitharavindu33@gmail.com" class="contact__btn btn">Reach Out</a>
+        <!-- TODO: create a form at https://formspree.io and paste its endpoint below -->
+        <form class="contact__form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+            <div class="contact__field">
+                <label class="contact__label" for="contact-name">Name</label>
+                <input class="contact__input" id="contact-name" type="text" name="name"
+                       autocomplete="name" required>
+            </div>
+            <div class="contact__field">
+                <label class="contact__label" for="contact-email">Email</label>
+                <input class="contact__input" id="contact-email" type="email" name="email"
+                       autocomplete="email" required>
+            </div>
+            <div class="contact__field">
+                <label class="contact__label" for="contact-message">Message</label>
+                <textarea class="contact__input" id="contact-message" name="message" rows="5" required></textarea>
+            </div>
+            <button class="btn contact__submit" type="submit">Send message</button>
+            <p class="contact__status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="contact__alt">Prefer email? <a href="mailto:sashmitharavindu33@gmail.com">sashmitharavindu33@gmail.com</a></p>
     </section>
 </main>
 <footer class="footer container section">
